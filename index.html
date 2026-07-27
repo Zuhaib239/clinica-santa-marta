@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Santa Marta — Cuidado com Excelência</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Marcellus&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#0b3d2e;
+  --forest-dark:#072a1f;
+  --forest-mid:#154934;
+  --cream:#faf6ec;
+  --ivory:#fffdf8;
+  --gold:#c6a35d;
+  --gold-light:#e2c98a;
+  --text:#20302a;
+  --muted:#5c6f66;
+  --line: rgba(11,61,46,0.14);
+  --shadow: 0 20px 60px rgba(7,42,31,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--text);
+  background:var(--cream);
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.eyebrow{
+  font-family:'Marcellus', serif;
+  text-transform:uppercase;
+  letter-spacing:.28em;
+  font-size:.72rem;
+  color:var(--gold);
+}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.container{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+/* ---------- halo divider signature ---------- */
+.halo-divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:14px;margin:0 auto 22px;
+}
+.halo-divider svg{width:70px;height:26px;display:block;}
+.halo-divider .stem{width:1px;height:34px;background:linear-gradient(var(--gold), transparent);}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(7,42,31,0.0);
+  transition:background .4s ease, box-shadow .4s ease, padding .4s ease;
+  padding:22px 0;
+}
+header.scrolled{
+  background:rgba(7,42,31,0.92);
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 30px rgba(0,0,0,0.18);
+  padding:12px 0;
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.brand-name{color:var(--ivory);font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;letter-spacing:.02em;line-height:1;}
+.brand-name span{display:block;font-family:'Marcellus',serif;font-size:.55rem;letter-spacing:.3em;color:var(--gold-light);margin-top:4px;}
+nav ul{list-style:none;display:flex;gap:34px;}
+nav a{color:var(--ivory);font-size:.86rem;letter-spacing:.03em;position:relative;padding-bottom:4px;}
+nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s;}
+nav a:hover::after{width:100%;}
+.nav-cta{
+  background:var(--gold);color:var(--forest-dark)!important;
+  padding:11px 22px;border-radius:2px;font-size:.8rem;letter-spacing:.05em;font-weight:600;
+  box-shadow:0 6px 18px rgba(198,163,93,0.35);
+}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
+.burger span{width:26px;height:1.5px;background:var(--ivory);}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:
+    radial-gradient(ellipse at 75% 20%, rgba(198,163,93,0.16), transparent 55%),
+    linear-gradient(160deg, var(--forest-dark) 0%, var(--forest) 55%, #0e4433 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><circle cx="100" cy="100" r="99" fill="none" stroke="rgba(226,201,138,0.05)" stroke-width="1"/></svg>');
+  background-size:340px 340px;opacity:.6;pointer-events:none;
+}
+.hero-halo{
+  position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+  width:640px;height:640px;opacity:.5;
+}
+.hero-inner{
+  position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;
+  padding-top:100px;
+}
+.hero-eyebrow{color:var(--gold-light);font-family:'Marcellus',serif;letter-spacing:.32em;text-transform:uppercase;font-size:.74rem;margin-bottom:22px;display:flex;align-items:center;gap:14px;}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);}
+.hero h1{
+  color:var(--ivory);font-size:clamp(2.6rem, 5vw, 4.4rem);line-height:1.06;font-weight:500;
+  margin-bottom:26px;
+}
+.hero h1 em{font-style:italic;color:var(--gold-light);font-weight:500;}
+.hero p.lead{color:rgba(250,246,236,0.78);font-size:1.08rem;line-height:1.75;max-width:520px;margin-bottom:38px;font-weight:300;}
+.hero-actions{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:54px;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 30px;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;
+  border-radius:2px;transition:all .35s ease;cursor:pointer;border:1px solid transparent;
+}
+.btn-gold{background:var(--gold);color:var(--forest-dark);box-shadow:0 10px 26px rgba(198,163,93,.32);}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{border-color:rgba(250,246,236,0.35);color:var(--ivory);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light);}
+.hero-stats{display:flex;gap:44px;}
+.hero-stats div{color:var(--ivory);}
+.hero-stats .num{font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:var(--gold-light);display:block;}
+.hero-stats .lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,246,236,0.55);}
+
+.hero-portrait{
+  position:relative;justify-self:center;width:100%;max-width:420px;
+}
+.portrait-frame{
+  position:relative;border:1px solid rgba(226,201,138,0.35);padding:22px;
+  background:rgba(255,255,255,0.02);
+}
+.portrait-frame img{width:100%;filter:saturate(0.9) brightness(0.98);}
+.portrait-badge{
+  position:absolute;bottom:-26px;left:-26px;background:var(--ivory);
+  padding:20px 24px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;
+  border-left:3px solid var(--gold);
+}
+.portrait-badge img{width:44px;height:44px;border-radius:50%;}
+.portrait-badge .pb-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);line-height:1;}
+.portrait-badge .pb-lbl{font-size:.68rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
+
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:rgba(250,246,236,.55);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2;}
+.scroll-cue .line{width:1px;height:36px;background:rgba(226,201,138,0.5);animation:scrolldown 2s infinite;}
+@keyframes scrolldown{0%{opacity:0;transform:scaleY(0);transform-origin:top;}50%{opacity:1;transform:scaleY(1);transform-origin:top;}100%{opacity:0;transform:scaleY(1);transform-origin:bottom;}}
+
+/* ---------- section shared ---------- */
+section{padding:120px 0;position:relative;}
+.section-head{text-align:center;max-width:640px;margin:0 auto 66px;}
+.section-head h2{font-size:clamp(2rem,3.4vw,2.9rem);color:var(--forest);margin:14px 0 18px;font-weight:500;}
+.section-head p{color:var(--muted);font-size:1rem;line-height:1.7;font-weight:300;}
+
+/* ---------- about ---------- */
+.about{background:var(--ivory);}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center;}
+.about-visual{position:relative;}
+.about-visual .frame1{border:1px solid var(--line);padding:16px;}
+.about-visual img{width:100%;}
+.about-seal{
+  position:absolute;top:-30px;right:-30px;width:120px;height:120px;
+  border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);
+}
+.about-seal img{width:74px;}
+.about-copy .eyebrow{margin-bottom:16px;display:block;}
+.about-copy h2{font-size:clamp(1.9rem,3vw,2.6rem);color:var(--forest);margin-bottom:22px;font-weight:500;line-height:1.2;}
+.about-copy p{color:var(--muted);line-height:1.85;margin-bottom:20px;font-weight:300;}
+.about-list{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.about-list li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--text);}
+.about-list li::before{content:'';width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+
+/* ---------- services ---------- */
+.services{background:var(--cream);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+.service-card{
+  background:var(--ivory);padding:46px 36px;transition:background .35s ease;position:relative;
+}
+.service-card:hover{background:var(--forest);}
+.service-card:hover .sv-title,.service-card:hover .sv-desc{color:var(--ivory);}
+.service-card:hover .sv-num{color:var(--gold-light);}
+.sv-num{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--gold);letter-spacing:.1em;}
+.sv-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);margin:18px 0 12px;transition:color .35s;font-weight:600;}
+.sv-desc{color:var(--muted);font-size:.9rem;line-height:1.7;font-weight:300;transition:color .35s;}
+
+/* ---------- timings + location ---------- */
+.info{background:var(--forest);color:var(--ivory);position:relative;overflow:hidden;}
+.info::after{
+  content:'';position:absolute;inset:0;
+  background-image: radial-gradient(circle at 85% 80%, rgba(198,163,93,0.12), transparent 50%);
+}
+.info-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+.info .section-head{text-align:left;margin:0 0 40px;max-width:100%;}
+.info .section-head p{color:rgba(250,246,236,0.65);}
+.info .eyebrow{color:var(--gold-light);}
+.hours-table{width:100%;border-collapse:collapse;}
+.hours-table tr{border-bottom:1px solid rgba(250,246,236,0.12);}
+.hours-table td{padding:15px 4px;font-size:.94rem;}
+.hours-table td:first-child{color:var(--ivory);font-weight:500;letter-spacing:.02em;}
+.hours-table td:last-child{text-align:right;color:rgba(250,246,236,0.72);font-weight:300;}
+.hours-table tr.closed td:last-child{color:#d98a7a;}
+.hours-table tr.today{border-bottom:1px solid var(--gold);}
+.hours-table tr.today td{color:var(--gold-light)!important;}
+.addr-card{
+  margin-top:36px;padding:26px 28px;background:rgba(250,246,236,0.05);border:1px solid rgba(250,246,236,0.14);
+  display:flex;gap:16px;align-items:flex-start;
+}
+.addr-card svg{flex-shrink:0;margin-top:3px;}
+.addr-card p{font-size:.92rem;line-height:1.7;color:rgba(250,246,236,0.78);font-weight:300;}
+.map-frame{border:1px solid rgba(250,246,236,0.18);height:100%;min-height:420px;overflow:hidden;position:relative;}
+.map-frame iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.25) contrast(1.05);}
+
+/* ---------- reviews ---------- */
+.reviews{background:var(--ivory);}
+.rating-summary{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:60px;}
+.rating-num{font-family:'Cormorant Garamond',serif;font-size:3.4rem;color:var(--forest);line-height:1;}
+.stars{color:var(--gold);font-size:1.2rem;letter-spacing:2px;}
+.rating-sub{color:var(--muted);font-size:.85rem;}
+.reviews-track-wrap{overflow:hidden;position:relative;}
+.reviews-track-wrap::before,.reviews-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;}
+.reviews-track-wrap::before{left:0;background:linear-gradient(90deg,var(--ivory),transparent);}
+.reviews-track-wrap::after{right:0;background:linear-gradient(270deg,var(--ivory),transparent);}
+.reviews-track{display:flex;gap:24px;width:max-content;animation:scrollrev 42s linear infinite;}
+.reviews-track-wrap:hover .reviews-track{animation-play-state:paused;}
+@keyframes scrollrev{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.review-card{
+  width:340px;flex-shrink:0;background:var(--cream);padding:32px;border:1px solid var(--line);
+}
+.review-card .stars{margin-bottom:16px;font-size:.95rem;}
+.review-card p{font-size:.92rem;line-height:1.7;color:var(--text);font-weight:300;margin-bottom:22px;font-style:italic;}
+.reviewer{display:flex;align-items:center;gap:12px;}
+.reviewer-avatar{
+  width:38px;height:38px;border-radius:50%;background:var(--forest);color:var(--gold-light);
+  display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;flex-shrink:0;
+}
+.reviewer-name{font-size:.86rem;font-weight:500;}
+.reviewer-meta{font-size:.72rem;color:var(--muted);}
+
+/* ---------- CTA / booking ---------- */
+.cta{
+  background:linear-gradient(150deg,var(--forest-dark),var(--forest));
+  text-align:center;padding:110px 0;position:relative;overflow:hidden;
+}
+.cta-halo{position:absolute;left:50%;top:-100px;transform:translateX(-50%);width:520px;opacity:.18;}
+.cta h2{color:var(--ivory);font-size:clamp(2rem,4vw,3.1rem);margin-bottom:20px;font-weight:500;position:relative;z-index:1;}
+.cta p{color:rgba(250,246,236,0.7);max-width:520px;margin:0 auto 40px;font-weight:300;position:relative;z-index:1;}
+.cta .btn-gold{position:relative;z-index:1;padding:19px 42px;font-size:.92rem;}
+
+/* ---------- footer ---------- */
+footer{background:var(--forest-dark);color:rgba(250,246,236,0.6);padding:70px 0 30px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;margin-bottom:50px;}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.footer-brand img{width:44px;height:44px;border-radius:50%;background:#fff;}
+.footer-brand span{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ivory);}
+.footer-col h4{font-family:'Marcellus',serif;color:var(--gold-light);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-col a{font-size:.88rem;color:rgba(250,246,236,0.62);transition:color .3s;}
+.footer-col a:hover{color:var(--gold-light);}
+.footer-bottom{border-top:1px solid rgba(250,246,236,0.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;}
+
+/* ---------- floating buttons ---------- */
+.float-stack{position:fixed;right:26px;bottom:26px;z-index:1200;display:flex;flex-direction:column;gap:16px;align-items:flex-end;}
+.fab{
+  width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,0.28);border:none;position:relative;
+}
+.fab-wa{background:#25D366;}
+.fab-ai{background:linear-gradient(135deg,var(--gold),var(--forest));}
+.fab svg{width:28px;height:28px;}
+.fab-pulse{position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.55;animation:pulse 2.2s infinite;}
+@keyframes pulse{0%{transform:scale(1);opacity:.5;}100%{transform:scale(1.8);opacity:0;}}
+.fab-tag{
+  position:absolute;right:74px;top:50%;transform:translateY(-50%);
+  background:var(--forest-dark);color:var(--ivory);padding:8px 14px;font-size:.76rem;white-space:nowrap;
+  border-radius:3px;opacity:0;pointer-events:none;transition:opacity .25s, right .25s;
+}
+.fab:hover .fab-tag{opacity:1;right:78px;}
+
+/* ---------- chatbot panel ---------- */
+.chat-panel{
+  position:fixed;right:26px;bottom:104px;z-index:1300;width:370px;max-width:calc(100vw - 40px);
+  height:520px;max-height:70vh;background:var(--ivory);border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,0.35);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(30px) scale(0.96);opacity:0;pointer-events:none;transition:all .3s ease;
+}
+.chat-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
+.chat-head{
+  background:var(--forest);color:var(--ivory);padding:18px 20px;display:flex;align-items:center;gap:12px;
+}
+.chat-head img{width:36px;height:36px;border-radius:50%;background:#fff;}
+.chat-head .ch-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.1;}
+.chat-head .ch-status{font-size:.68rem;color:var(--gold-light);display:flex;align-items:center;gap:6px;}
+.chat-head .ch-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#5ee38a;}
+.chat-close{margin-left:auto;cursor:pointer;color:rgba(250,246,236,0.7);font-size:1.3rem;line-height:1;}
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--cream);}
+.msg{max-width:82%;padding:11px 15px;border-radius:12px;font-size:.86rem;line-height:1.55;}
+.msg.bot{background:var(--ivory);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:2px;}
+.msg.user{background:var(--forest);color:var(--ivory);align-self:flex-end;border-bottom-right-radius:2px;}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;background:var(--cream);}
+.chip{
+  border:1px solid var(--line);background:var(--ivory);padding:7px 12px;border-radius:14px;font-size:.74rem;
+  cursor:pointer;color:var(--forest);transition:all .2s;
+}
+.chip:hover{background:var(--forest);color:var(--ivory);border-color:var(--forest);}
+.chat-input{display:flex;border-top:1px solid var(--line);background:var(--ivory);}
+.chat-input input{
+  flex:1;border:none;padding:16px 18px;font-family:'Inter',sans-serif;font-size:.86rem;background:transparent;outline:none;
+}
+.chat-input button{
+  background:var(--forest);color:var(--gold-light);border:none;padding:0 22px;cursor:pointer;font-size:.86rem;font-weight:600;
+}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;padding-top:130px;}
+  .hero-portrait{max-width:340px;margin:0 auto;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-visual{max-width:380px;margin:0 auto;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  nav{display:none;}
+  .burger{display:flex;}
+  .nav-cta{display:none;}
+}
+@media(max-width:640px){
+  .container{padding:0 20px;}
+  section{padding:80px 0;}
+  .services-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:34px;}
+  .hero-stats{gap:28px;flex-wrap:wrap;}
+  .portrait-badge{left:0;bottom:-20px;padding:14px 18px;}
+  .chat-panel{right:12px;left:12px;width:auto;bottom:96px;}
+  .float-stack{right:16px;bottom:16px;}
+  .rating-summary{flex-direction:column;gap:8px;}
+  .reviews-track{animation-duration:60s;}
+  .about-seal{width:88px;height:88px;top:-18px;right:-14px;}
+  .about-seal img{width:52px;}
+}
+
+/* mobile nav drawer */
+.mobile-nav{
+  position:fixed;inset:0;background:var(--forest-dark);z-index:1050;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:34px;transform:translateX(100%);transition:transform .4s ease;
+}
+.mobile-nav.open{transform:translateX(0);}
+.mobile-nav a{color:var(--ivory);font-family:'Cormorant Garamond',serif;font-size:1.8rem;}
+.mobile-nav .btn{margin-top:20px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#top" class="brand">
+      <img src="logo.png" alt="Clínica Santa Marta logo">
+      <div class="brand-name">Clínica Santa Marta<span>Itacoatiara · Amazonas</span></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" id="navBookBtn" href="#">Agendar Consulta</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#sobre">Sobre</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#horarios">Horários</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#localizacao">Localização</a>
+  <a href="#" class="btn btn-gold" id="mobileBookBtn">Agendar via WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <svg class="hero-halo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="98" fill="none" stroke="rgba(226,201,138,0.28)" stroke-width="0.6"/>
+    <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(226,201,138,0.18)" stroke-width="0.6"/>
+  </svg>
+  <div class="container hero-inner">
+    <div>
+      <div class="hero-eyebrow">Fé, Ciência &amp; Cuidado</div>
+      <h1>Cuidando de<br>quem você <em>ama</em>,<br>com excelência.</h1>
+      <p class="lead">Há anos, a Clínica Santa Marta acolhe famílias de Itacoatiara com exames, atendimento humanizado e uma equipe médica reconhecida pela sua dedicação. Avaliada em 4,4 de 5 estrelas por quem confia em nós.</p>
+      <div class="hero-actions">
+        <a href="#" id="heroBookBtn" class="btn btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.02a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.14.82.84-3.06-.19-.31a8.13 8.13 0 0 1-1.25-4.34c0-4.49 3.66-8.14 8.16-8.14 4.49 0 8.14 3.65 8.14 8.14 0 4.49-3.65 8.2-8.13 8.2z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a href="#servicos" class="btn btn-outline">Conhecer Serviços</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="num">4.4★</span><span class="lbl">17 avaliações</span></div>
+        <div><span class="num">6</span><span class="lbl">dias de atendimento</span></div>
+        <div><span class="num">100%</span><span class="lbl">cuidado humanizado</span></div>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <div class="portrait-frame">
+        <img id="heroImg" src="" alt="Atendimento na Clínica Santa Marta">
+      </div>
+      <div class="portrait-badge">
+        <img src="logo.png" alt="Selo Clínica Santa Marta">
+        <div>
+          <div class="pb-num">Santa Marta</div>
+          <div class="pb-lbl">Selo de confiança</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>role</span><div class="line"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="frame1"><img id="aboutImg" src="" alt="Recepção da clínica"></div>
+      <div class="about-seal"><img src="logo.png" alt="Clínica Santa Marta"></div>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">Nossa história</span>
+      <h2>Um nome que a cidade aprendeu a confiar</h2>
+      <p>A Clínica Santa Marta nasceu do compromisso de oferecer, em Itacoatiara, um atendimento que une tecnologia, competência médica e o acolhimento de quem trata cada paciente como família. Nossos pacientes descrevem a experiência como "serviço espetacular" e um atendimento "personalizado, acolhedor e altamente competente" — e é essa reputação que nos move todos os dias.</p>
+      <p>Contamos com equipamentos modernos para exames e uma equipe multidisciplinar pronta para te receber com atenção e respeito, do primeiro contato ao pós-consulta.</p>
+      <ul class="about-list">
+        <li>Equipe altamente qualificada</li>
+        <li>Exames com tecnologia moderna</li>
+        <li>Atendimento acolhedor</li>
+        <li>Agendamento via WhatsApp</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">O que oferecemos</span>
+      <h2>Serviços pensados para o seu bem-estar</h2>
+      <p>Do exame de rotina ao cuidado especializado, a Clínica Santa Marta reúne toda a estrutura necessária para cuidar de você e da sua família.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="sv-num">01</span>
+        <h3 class="sv-title">Exames Laboratoriais</h3>
+        <p class="sv-desc">Realizamos uma ampla gama de exames com agilidade no resultado e conforto durante a coleta.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="sv-num">02</span>
+        <h3 class="sv-title">Consultas Médicas</h3>
+        <p class="sv-desc">Equipe de profissionais experientes prontos para um atendimento próximo, atento e humano.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="sv-num">03</span>
+        <h3 class="sv-title">Check-up Preventivo</h3>
+        <p class="sv-desc">Avaliações completas para cuidar da sua saúde antes que os problemas apareçam.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="sv-num">04</span>
+        <h3 class="sv-title">Atendimento Familiar</h3>
+        <p class="sv-desc">Cuidamos de todas as gerações da sua família com o mesmo carinho e dedicação.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="sv-num">05</span>
+        <h3 class="sv-title">Tecnologia Diagnóstica</h3>
+        <p class="sv-desc">Equipamentos modernos que garantem precisão e segurança em cada diagnóstico.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="sv-num">06</span>
+        <h3 class="sv-title">Agendamento Rápido</h3>
+        <p class="sv-desc">Marque sua consulta em segundos, diretamente pelo nosso WhatsApp oficial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS + LOCATION -->
+<section class="info" id="horarios">
+  <div class="container info-grid">
+    <div class="reveal">
+      <div class="section-head">
+        <span class="eyebrow">Estamos aqui por você</span>
+        <h2>Horários de Atendimento</h2>
+        <p>Confira nossos horários e venha nos visitar. Para maior comodidade, agende com antecedência pelo WhatsApp.</p>
+      </div>
+      <table class="hours-table" id="hoursTable">
+        <tr data-day="1"><td>Segunda-feira</td><td>6:30 – 17:00</td></tr>
+        <tr data-day="2"><td>Terça-feira</td><td>6:30 – 17:00</td></tr>
+        <tr data-day="3"><td>Quarta-feira</td><td>6:30 – 17:00</td></tr>
+        <tr data-day="4"><td>Quinta-feira</td><td>6:30 – 7:00</td></tr>
+        <tr data-day="5"><td>Sexta-feira</td><td>6:30 – 17:00</td></tr>
+        <tr data-day="6"><td>Sábado</td><td>8:00 – 12:00</td></tr>
+        <tr data-day="0" class="closed"><td>Domingo</td><td>Fechado</td></tr>
+      </table>
+      <div class="addr-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6a35d" stroke-width="1.6"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <p>R. Nossa Sra. do Rosário, 69104015 – Santa Luzia, Itacoatiara – AM, 69100-000, Brasil</p>
+      </div>
+    </div>
+    <div class="map-frame reveal" id="localizacao">
+      <iframe src="https://www.google.com/maps?q=R.+Nossa+Sra.+do+Ros%C3%A1rio,+Santa+Luzia,+Itacoatiara+-+AM,+69100-000,+Brazil&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="avaliacoes">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Google Reviews</span>
+      <h2>O que dizem sobre nós</h2>
+    </div>
+    <div class="rating-summary reveal">
+      <span class="rating-num">4.4</span>
+      <div>
+        <div class="stars">★★★★☆</div>
+        <div class="rating-sub">baseado em 17 avaliações no Google</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-track-wrap reveal">
+    <div class="reviews-track" id="reviewsTrack"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <svg class="cta-halo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="98" fill="none" stroke="#e2c98a" stroke-width="0.6"/></svg>
+  <div class="container">
+    <h2>Sua saúde merece este cuidado.</h2>
+    <p>Agende sua consulta agora mesmo com um simples clique — falamos com você diretamente pelo WhatsApp.</p>
+    <a href="#" id="ctaBookBtn" class="btn btn-gold">Agendar Consulta pelo WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="logo.png" alt="logo"><span>Clínica Santa Marta</span></div>
+        <p style="font-size:.88rem;line-height:1.8;max-width:320px;">Cuidado humanizado, exames modernos e uma equipe dedicada a cada paciente de Itacoatiara e região.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#horarios">Horários</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5592992808081" target="_blank" rel="noopener">WhatsApp: +55 92 99280-8081</a></li>
+          <li><a href="https://www.instagram.com/clinica.santamarta" target="_blank" rel="noopener">Instagram @clinica.santamarta</a></li>
+          <li><a href="#localizacao">R. Nossa Sra. do Rosário, Itacoatiara – AM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Clínica Santa Marta. Todos os direitos reservados.</span>
+      <span>Feito com cuidado, fé e dedicação.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-stack">
+  <button class="fab fab-ai" id="aiFab" aria-label="Assistente virtual">
+    <span class="fab-tag">Fale com a assistente virtual</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="1.6"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/><circle cx="9" cy="8" r=".6" fill="#fffdf8"/><circle cx="15" cy="8" r=".6" fill="#fffdf8"/></svg>
+  </button>
+  <a class="fab fab-wa" id="waFab" aria-label="WhatsApp" href="#" target="_blank" rel="noopener">
+    <span class="fab-pulse"></span>
+    <span class="fab-tag">Agendar pelo WhatsApp</span>
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.02a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.14.82.84-3.06-.19-.31a8.13 8.13 0 0 1-1.25-4.34c0-4.49 3.66-8.14 8.16-8.14 4.49 0 8.14 3.65 8.14 8.14 0 4.49-3.65 8.2-8.13 8.2zm4.47-6.13c-.24-.12-1.44-.71-1.67-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
+  </a>
+</div>
+
+<!-- CHATBOT PANEL -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <img src="logo.png" alt="assistente">
+    <div>
+      <div class="ch-name">Assistente Santa Marta</div>
+      <div class="ch-status">online agora</div>
+    </div>
+    <span class="chat-close" id="chatClose">&times;</span>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-suggestions" id="chatChips">
+    <span class="chip" data-q="horarios">Horários</span>
+    <span class="chip" data-q="endereco">Endereço</span>
+    <span class="chip" data-q="agendar">Agendar consulta</span>
+    <span class="chip" data-q="servicos">Serviços</span>
+    <span class="chip" data-q="avaliacoes">Avaliações</span>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Digite sua pergunta...">
+    <button id="chatSend">Enviar</button>
+  </div>
+</div>
+
+<script>
+/* ---------------- config ---------------- */
+const WA_NUMBER = "5592992808081";
+const WA_MESSAGE = "Olá! Gostaria de agendar uma consulta na Clínica Santa Marta.";
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`;
+
+document.querySelectorAll('#heroBookBtn,#ctaBookBtn,#navBookBtn,#mobileBookBtn').forEach(el=>{
+  el.setAttribute('href', WA_LINK);
+  el.setAttribute('target','_blank');
+  el.setAttribute('rel','noopener');
+});
+document.getElementById('waFab').setAttribute('href', WA_LINK);
+
+/* ---------------- header scroll ---------------- */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', ()=>{
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ---------------- mobile nav ---------------- */
+const burger = document.getElementById('burger');
+const mobileNav = document.getElementById('mobileNav');
+burger.addEventListener('click', ()=>{
+  mobileNav.classList.toggle('open');
+});
+mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+
+/* ---------------- reveal on scroll ---------------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* ---------------- reviews data ---------------- */
+const reviews = [
+  {name:"Gigliola Simone", meta:"5 avaliações · há um mês", text:"Excelente serviço! Fui e consegui fazer todos os exames que precisava. Voltarei sempre que precisar."},
+  {name:"Luiz Gabriel Seffair", meta:"5 avaliações · há um mês", text:"Excelente clínica, profissionais impecáveis. Fui muito bem atendido e recebido!"},
+  {name:"Kivia Bruna", meta:"14 avaliações · há um mês", text:"A melhor clínica de Itacoatiara. Adorei o atendimento!"},
+  {name:"Ezequiel Brito", meta:"1 avaliação · há um mês", text:"Clínica incrível, com ótima tecnologia e atendimento impecável!"},
+  {name:"Taize Helem", meta:"1 avaliação · há um mês", text:"Atendimento personalizado, acolhedor e equipe altamente competente."},
+  {name:"Cristiane Santos", meta:"1 avaliação · há um mês", text:"Atendimento espetacular ❤️"},
+  {name:"Debora Gaia", meta:"2 avaliações · há um mês", text:"Sou muito grata a toda a equipe da clínica; recomendo muito."},
+  {name:"Celina Alfaia", meta:"3 avaliações · há um mês", text:"A Clínica Santa Marta é totalmente comprometida com seus serviços e clientes. Atendimento de excelente qualidade."},
+  {name:"Katharina Leticia", meta:"3 avaliações · há um mês", text:"Excelente atendimento."}
+];
+function initials(name){return name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();}
+function reviewCard(r){
+  return `<div class="review-card"><div class="stars">★★★★★</div><p>"${r.text}"</p>
+  <div class="reviewer"><div class="reviewer-avatar">${initials(r.name)}</div>
+  <div><div class="reviewer-name">${r.name}</div><div class="reviewer-meta">${r.meta}</div></div></div></div>`;
+}
+const track = document.getElementById('reviewsTrack');
+track.innerHTML = reviews.map(reviewCard).join('') + reviews.map(reviewCard).join('');
+
+/* ---------------- highlight today's hours ---------------- */
+const todayIdx = new Date().getDay(); // 0 sun ... 6 sat
+document.querySelectorAll('#hoursTable tr').forEach(tr=>{
+  if(parseInt(tr.dataset.day) === todayIdx){ tr.classList.add('today'); }
+});
+
+/* ---------------- hero / about images (unsplash, health/clinic themed) ---------------- */
+document.getElementById('heroImg').src = "https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?q=80&w=900&auto=format&fit=crop";
+document.getElementById('aboutImg').src = "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=900&auto=format&fit=crop";
+
+/* ---------------- CHATBOT ---------------- */
+const clinicKnowledge = {
+  hours: `Nossos horários de atendimento são:
+• Segunda a Quarta: 6:30 – 17:00
+• Quinta-feira: 6:30 – 7:00
+• Sexta-feira: 6:30 – 17:00
+• Sábado: 8:00 – 12:00
+• Domingo: Fechado`,
+  address: `Estamos localizados na R. Nossa Sra. do Rosário, 69104015 – Santa Luzia, Itacoatiara – AM, 69100-000, Brasil.`,
+  services: `Oferecemos: Exames laboratoriais, Consultas médicas, Check-up preventivo, Atendimento familiar e Tecnologia diagnóstica moderna.`,
+  reviews: `Temos nota 4.4 de 5 estrelas no Google, com 17 avaliações. Pacientes destacam o atendimento acolhedor e a equipe competente!`,
+  contact: `Você pode falar conosco pelo WhatsApp: +55 92 99280-8081, ou pelo Instagram @clinica.santamarta.`,
+  booking: `Posso te ajudar a agendar agora mesmo! Clique no botão abaixo para falar diretamente com nossa equipe pelo WhatsApp.`,
+};
+
+const chatBody = document.getElementById('chatBody');
+const chatPanel = document.getElementById('chatPanel');
+const aiFab = document.getElementById('aiFab');
+const chatClose = document.getElementById('chatClose');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+const chatChips = document.getElementById('chatChips');
+
+function addMsg(text, from){
+  const div = document.createElement('div');
+  div.className = 'msg ' + from;
+  div.innerHTML = text.replace(/\n/g,'<br>');
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+function addBookingButton(){
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.innerHTML = `Toque para conversar direto com nossa equipe: <br><a href="${WA_LINK}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#25D366;color:#fff;padding:9px 16px;border-radius:16px;font-size:.8rem;font-weight:600;">Abrir WhatsApp →</a>`;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+let greeted = false;
+function openChat(){
+  chatPanel.classList.add('open');
+  if(!greeted){
+    greeted = true;
+    setTimeout(()=>{
+      addMsg("Olá! 🌿 Sou a assistente virtual da Clínica Santa Marta. Posso te ajudar com horários, endereço, serviços, avaliações ou agendar sua consulta. Como posso ajudar?", 'bot');
+    }, 300);
+  }
+}
+aiFab.addEventListener('click', ()=>{
+  chatPanel.classList.contains('open') ? chatPanel.classList.remove('open') : openChat();
+});
+chatClose.addEventListener('click', ()=>chatPanel.classList.remove('open'));
+
+function botReply(raw){
+  const q = raw.toLowerCase();
+  if(/(oi|olá|ola|bom dia|boa tarde|boa noite|hey)/.test(q) && q.length < 25){
+    return "Olá! Como posso te ajudar hoje? Pergunte sobre horários, endereço, serviços ou agende sua consulta.";
+  }
+  if(/(hor[aá]rio|abre|fecha|funciona|aberto)/.test(q)) return clinicKnowledge.hours;
+  if(/(endere[cç]o|localiza|onde fica|mapa|rua)/.test(q)) return clinicKnowledge.address;
+  if(/(servi[cç]o|exame|consulta m[eé]dica|check.?up|o que voc[eê]s fazem)/.test(q)) return clinicKnowledge.services;
+  if(/(avalia|nota|estrela|review|reputa)/.test(q)) return clinicKnowledge.reviews;
+  if(/(contato|telefone|whats|instagram|numero|número)/.test(q)) return clinicKnowledge.contact;
+  if(/(agend|marcar|consulta|reservar|book)/.test(q)){
+    setTimeout(addBookingButton, 400);
+    return clinicKnowledge.booking;
+  }
+  if(/(domingo)/.test(q)) return "Aos domingos estamos fechados. Funcionamos de segunda a sábado — confira os horários completos na seção 'Horários'.";
+  if(/(sábado|sabado)/.test(q)) return "Aos sábados atendemos das 8:00 às 12:00.";
+  if(/(obrigad|valeu|thanks)/.test(q)) return "Disponha! 🌿 Estamos sempre aqui para cuidar de você. Precisa de mais alguma coisa?";
+  return "Posso te ajudar com: horários de atendimento, endereço, serviços oferecidos, avaliações de pacientes ou agendamento pelo WhatsApp. O que gostaria de saber?";
+}
+
+function handleSend(){
+  const val = chatInput.value.trim();
+  if(!val) return;
+  addMsg(val, 'user');
+  chatInput.value = '';
+  setTimeout(()=>{ addMsg(botReply(val), 'bot'); }, 450);
+}
+chatSend.addEventListener('click', handleSend);
+chatInput.addEventListener('keydown', e=>{ if(e.key === 'Enter') handleSend(); });
+
+chatChips.addEventListener('click', e=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  const map = {
+    horarios:"Quais são os horários de atendimento?",
+    endereco:"Qual é o endereço da clínica?",
+    agendar:"Quero agendar uma consulta",
+    servicos:"Quais serviços vocês oferecem?",
+    avaliacoes:"Como são as avaliações da clínica?"
+  };
+  const text = map[chip.dataset.q];
+  if(!chatPanel.classList.contains('open')) openChat();
+  setTimeout(()=>{
+    addMsg(text, 'user');
+    setTimeout(()=>addMsg(botReply(text), 'bot'), 450);
+  }, greeted ? 0 : 500);
+});
+
+/* auto-open chat gently after delay once */
+setTimeout(()=>{
+  if(!chatPanel.classList.contains('open')){
+    aiFab.querySelector('.fab-tag').style.opacity = '1';
+    setTimeout(()=> aiFab.querySelector('.fab-tag').style.opacity = '', 3000);
+  }
+}, 4000);
+</script>
+</body>
+</html>
